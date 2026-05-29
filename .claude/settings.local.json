@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Base44__list_user_apps",
+      "PowerShell(npx base44 whoami)",
+      "PowerShell(npx base44 eject --project-id 6a192a2f65abd074fcf328c0 -p \"C:\\\\Users\\\\IRD-83\\\\Desktop\\\\my apps\\\\attendence\\\\GuardSyncreact\" -y)",
+      "PowerShell(flutter *)",
+      "PowerShell(New-Item *)",
+      "Bash(flutter analyze *)"
+    ]
+  }
+}
