@@ -1,0 +1,68 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/glass_card.dart';
+
+class QuickActions extends StatelessWidget {
+  const QuickActions({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final actions = [
+      _Action(Icons.login, 'check_in'.tr(), AppColors.gradientSuccess, '/checkin?mode=checkin'),
+      _Action(Icons.logout, 'check_out'.tr(), AppColors.gradientPrimary, '/checkin?mode=checkout'),
+      _Action(Icons.person_off, 'mark_absent'.tr(), AppColors.gradientDanger, '/checkin?mode=absent'),
+    ];
+
+    return Row(
+      children: actions
+          .map((a) => Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: GlassCard(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    onTap: () => context.push(a.path),
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            gradient: a.gradient,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(a.icon, size: 20, color: Colors.white),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          a.label,
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w500,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withValues(alpha: 0.6),
+                          ),
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ))
+          .toList(),
+    );
+  }
+}
+
+class _Action {
+  final IconData icon;
+  final String label;
+  final Gradient gradient;
+  final String path;
+  const _Action(this.icon, this.label, this.gradient, this.path);
+}

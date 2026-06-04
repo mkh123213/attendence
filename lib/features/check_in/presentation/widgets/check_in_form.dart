@@ -1,0 +1,197 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_text_field.dart';
+import '../../../../core/widgets/glass_card.dart';
+import '../../../attendance/data/models/employee_model.dart';
+
+class CheckInForm extends StatelessWidget {
+  const CheckInForm({
+    super.key,
+    required this.employee,
+    required this.time,
+    required this.notes,
+    required this.mode,
+    required this.isLoading,
+    required this.isSuccess,
+    required this.onTimeChanged,
+    required this.onNotesChanged,
+    required this.onSubmit,
+  });
+
+  final EmployeeModel employee;
+  final String time;
+  final String notes;
+  final String mode;
+  final bool isLoading;
+  final bool isSuccess;
+  final ValueChanged<String> onTimeChanged;
+  final ValueChanged<String> onNotesChanged;
+  final VoidCallback onSubmit;
+
+  Gradient get _gradient => switch (mode) {
+        'checkin' => AppColors.gradientSuccess,
+        'checkout' => AppColors.gradientPrimary,
+        'absent' => AppColors.gradientDanger,
+        _ => AppColors.gradientWarning,
+      };
+
+  String get _buttonLabel => switch (mode) {
+        'checkin' => 'check_in'.tr(),
+        'checkout' => 'check_out'.tr(),
+        'absent' => 'mark_absent'.tr(),
+        _ => 'permission'.tr(),
+      };
+
+  IconData get _buttonIcon => switch (mode) {
+        'checkin' => Icons.login,
+        'checkout' => Icons.logout,
+        'absent' => Icons.person_off,
+        _ => Icons.description,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      child: Column(
+        children: [
+          _buildEmployeeInfo(context),
+          const SizedBox(height: 16),
+          _buildTimeField(context),
+          const SizedBox(height: 12),
+          _buildNotesField(),
+          const SizedBox(height: 16),
+          AppPrimaryButton(
+            onPressed: isLoading || isSuccess ? null : onSubmit,
+            label: isLoading
+                ? 'saving'.tr()
+                : isSuccess
+                    ? 'saved'.tr()
+                    : _buttonLabel,
+            icon: isSuccess ? Icons.check_circle : _buttonIcon,
+            isLoading: isLoading,
+            gradient: _gradient,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmployeeInfo(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          width: 56,
+          height: 56,
+          decoration: BoxDecoration(
+            gradient: AppColors.gradientPrimary,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Center(
+            child: Text(
+              employee.fullName[0].toUpperCase(),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                employee.fullName,
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+              ),
+              Text(
+                employee.department,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Row(
+                children: [
+                  if (employee.hasHousing)
+                    Text(
+                      'housing'.tr(),
+                      style: TextStyle(fontSize: 12, color: AppColors.success),
+                    ),
+                  if (employee.hasHousing && employee.hasTravelPermission)
+                    const SizedBox(width: 8),
+                  if (employee.hasTravelPermission)
+                    Text(
+                      'travel_perm'.tr(),
+                      style: TextStyle(fontSize: 12, color: AppColors.success),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTimeField(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'time'.tr(),
+          style: TextStyle(
+            fontSize: 12,
+            color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+          ),
+        ),
+        const SizedBox(height: 4),
+        AppTextField(
+          hint: time,
+          prefixIcon: Icons.access_time,
+          readOnly: true,
+          onTap: () async {
+            final picked = await showTimePicker(
+              context: context,
+              initialTime: TimeOfDay(
+                hour: int.tryParse(time.split(':').first) ?? 0,
+                minute: int.tryParse(time.split(':').last) ?? 0,
+              ),
+            );
+            if (picked != null) {
+              final h = picked.hour.toString().padLeft(2, '0');
+              final m = picked.minute.toString().padLeft(2, '0');
+              onTimeChanged('$h:$m');
+            }
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNotesField() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'notes_optional'.tr(),
+          style: TextStyle(
+            fontSize: 12,
+            color: AppColors.primary.withValues(alpha: 0.5),
+          ),
+        ),
+        const SizedBox(height: 4),
+        AppTextField(
+          hint: 'add_note'.tr(),
+          maxLines: 2,
+          onChanged: onNotesChanged,
+        ),
+      ],
+    );
+  }
+}
