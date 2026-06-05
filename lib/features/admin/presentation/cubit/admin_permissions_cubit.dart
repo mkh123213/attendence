@@ -27,6 +27,25 @@ class AdminPermissionsState {
     if (filter == 'all') return permissions;
     return permissions.where((p) => p.status == filter).toList();
   }
+
+  AdminPermissionsState copyWith({
+    List<PermissionRequestModel>? permissions,
+    List<EmployeeModel>? employees,
+    bool? isLoading,
+    String? filter,
+    bool? showForm,
+    bool? isSaving,
+    String? error,
+  }) =>
+      AdminPermissionsState(
+        permissions: permissions ?? this.permissions,
+        employees: employees ?? this.employees,
+        isLoading: isLoading ?? this.isLoading,
+        filter: filter ?? this.filter,
+        showForm: showForm ?? this.showForm,
+        isSaving: isSaving ?? this.isSaving,
+        error: error,
+      );
 }
 
 class AdminPermissionsCubit extends Cubit<AdminPermissionsState> {
@@ -41,28 +60,16 @@ class AdminPermissionsCubit extends Cubit<AdminPermissionsState> {
       _repo.getAllPermissions(),
       _attendanceRepo.getEmployees(),
     ]);
-    emit(AdminPermissionsState(
+    emit(state.copyWith(
       permissions: results[0] as List<PermissionRequestModel>,
       employees: results[1] as List<EmployeeModel>,
       isLoading: false,
-      filter: state.filter,
     ));
   }
 
-  void setFilter(String value) => emit(AdminPermissionsState(
-        permissions: state.permissions,
-        employees: state.employees,
-        isLoading: false,
-        filter: value,
-      ));
+  void setFilter(String value) => emit(state.copyWith(filter: value));
 
-  void toggleForm(bool show) => emit(AdminPermissionsState(
-        permissions: state.permissions,
-        employees: state.employees,
-        isLoading: false,
-        filter: state.filter,
-        showForm: show,
-      ));
+  void toggleForm(bool show) => emit(state.copyWith(showForm: show));
 
   Future<void> updateStatus(String id, String status) async {
     await _repo.updatePermissionStatus(id, status, 'Manager');
@@ -81,11 +88,7 @@ class AdminPermissionsCubit extends Cubit<AdminPermissionsState> {
       final yearMonth = date.substring(0, 7);
       final count = await _repo.countMonthlyVacations(employeeId, yearMonth);
       if (count >= 2) {
-        emit(AdminPermissionsState(
-          permissions: state.permissions,
-          employees: state.employees,
-          isLoading: false,
-          filter: state.filter,
+        emit(state.copyWith(
           showForm: true,
           error: 'vacation_limit_reached',
         ));
@@ -93,14 +96,7 @@ class AdminPermissionsCubit extends Cubit<AdminPermissionsState> {
       }
     }
 
-    emit(AdminPermissionsState(
-      permissions: state.permissions,
-      employees: state.employees,
-      isLoading: false,
-      filter: state.filter,
-      showForm: true,
-      isSaving: true,
-    ));
+    emit(state.copyWith(showForm: true, isSaving: true));
 
     final perm = await _repo.createPermission(PermissionRequestModel(
       id: '',
@@ -112,11 +108,8 @@ class AdminPermissionsCubit extends Cubit<AdminPermissionsState> {
       approvedBy: approvedBy,
     ));
 
-    emit(AdminPermissionsState(
+    emit(state.copyWith(
       permissions: [perm, ...state.permissions],
-      employees: state.employees,
-      isLoading: false,
-      filter: state.filter,
       showForm: false,
       isSaving: false,
     ));

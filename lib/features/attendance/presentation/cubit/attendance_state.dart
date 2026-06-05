@@ -7,6 +7,7 @@ class AttendanceState {
   final bool isLoading;
   final String search;
   final String activeFilter;
+  final String? error;
 
   const AttendanceState({
     this.employees = const [],
@@ -14,6 +15,7 @@ class AttendanceState {
     this.isLoading = true,
     this.search = '',
     this.activeFilter = 'all',
+    this.error,
   });
 
   List<MergedEmployee> get filtered {
@@ -45,6 +47,8 @@ class AttendanceState {
     bool? isLoading,
     String? search,
     String? activeFilter,
+    String? error,
+    bool clearError = false,
   }) =>
       AttendanceState(
         employees: employees ?? this.employees,
@@ -52,6 +56,7 @@ class AttendanceState {
         isLoading: isLoading ?? this.isLoading,
         search: search ?? this.search,
         activeFilter: activeFilter ?? this.activeFilter,
+        error: clearError ? null : (error ?? this.error),
       );
 }
 

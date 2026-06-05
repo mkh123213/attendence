@@ -5,10 +5,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/admin/data/data_source/admin_notifications_data_source.dart';
 import '../../features/admin/data/repos/admin_notifications_repo.dart';
 import '../../features/admin/presentation/cubit/admin_notifications_cubit.dart';
-import '../../features/auth/data/data_source/auth_local_data_source.dart';
+import '../../features/auth/data/data_source/auth_firebase_data_source.dart';
 import '../../features/auth/data/repos/auth_repo.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
-import '../../features/attendance/data/data_source/attendance_local_data_source.dart';
+import '../../features/attendance/data/data_source/attendance_firestore_data_source.dart';
 import '../../features/attendance/data/repos/attendance_repo.dart';
 import '../../features/attendance/presentation/cubit/attendance_cubit.dart';
 import '../../features/check_in/presentation/cubit/check_in_cubit.dart';
@@ -56,5 +56,5 @@ Future<void> setupServiceLocator() async {
       ));
   getIt.registerFactory(() => AttendanceDetailCubit(getIt<AttendanceRepo>()));
   getIt.registerFactory(() => PermissionsCubit(getIt<PermissionsRepo>(), getIt<AttendanceRepo>()));
-  getIt.registerFactory(() => NotificationsCubit(getIt<AttendanceRepo>()));
+  getIt.registerFactory(() => NotificationsCubit(getIt<AttendanceRepo>(), getIt<SettingsRepo>()));
 }

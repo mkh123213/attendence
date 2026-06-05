@@ -66,4 +66,17 @@ class PermissionsFirestoreDataSource {
             PermissionRequestModel.fromJson({...d.data(), 'id': d.id}))
         .toList();
   }
+
+  Future<List<PermissionRequestModel>> getPermissionsByDateRange(
+      String startDate, String endDate) async {
+    final snap = await _col
+        .where('date', isGreaterThanOrEqualTo: startDate)
+        .where('date', isLessThanOrEqualTo: endDate)
+        .where('status', isEqualTo: 'approved')
+        .get();
+    return snap.docs
+        .map((d) =>
+            PermissionRequestModel.fromJson({...d.data(), 'id': d.id}))
+        .toList();
+  }
 }

@@ -161,5 +161,18 @@
   "late_times": "Late Times",
   "permissions_days": "Permissions",
   "total_late_hours": "Late Hours",
-  "vacation_limit_error": "This employee already has 2 vacation days this month"
+  "vacation_limit_error": "This employee already has 2 vacation days this month",
+
+  "error_load_failed": "Failed to load data. Please try again",
+  "error_save_failed": "Failed to save. Please try again",
+
+  "forgot_password": "Forgot Password?",
+  "enter_email_for_reset": "Enter your email first, then tap Forgot Password",
+  "password_reset_sent": "Password reset email sent! Check your inbox",
+  "logout_confirm_title": "Sign Out",
+  "logout_confirm_msg": "Are you sure you want to sign out?",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "scan_qr": "Scan QR",
+  "early_leave_threshold_msg": "Early leave count exceeded threshold this month"
 }

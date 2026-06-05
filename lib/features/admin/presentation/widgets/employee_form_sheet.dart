@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
@@ -100,7 +101,7 @@ class _EmployeeFormSheetState extends State<_EmployeeFormSheet> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  widget.employee != null ? 'admin_edit_employee'.tr() : 'admin_add_employee'.tr(),
+                  widget.employee != null ? LangKeys.adminEditEmployee.tr() : LangKeys.adminAddEmployee.tr(),
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 IconButton(
@@ -110,28 +111,28 @@ class _EmployeeFormSheetState extends State<_EmployeeFormSheet> {
               ],
             ),
             const SizedBox(height: 12),
-            _label('admin_employee_id'.tr()),
+            _label(LangKeys.adminEmployeeId.tr()),
             AppTextField(controller: _idCtrl, hint: 'EMP001'),
             const SizedBox(height: 10),
-            _label('admin_full_name'.tr()),
-            AppTextField(controller: _nameCtrl, hint: 'admin_full_name'.tr()),
+            _label(LangKeys.adminFullName.tr()),
+            AppTextField(controller: _nameCtrl, hint: LangKeys.adminFullName.tr()),
             const SizedBox(height: 10),
-            _label('admin_department'.tr()),
-            AppTextField(controller: _deptCtrl, hint: 'admin_department'.tr()),
+            _label(LangKeys.adminDepartment.tr()),
+            AppTextField(controller: _deptCtrl, hint: LangKeys.adminDepartment.tr()),
             const SizedBox(height: 10),
-            _label('admin_position'.tr()),
-            AppTextField(controller: _posCtrl, hint: 'admin_position'.tr()),
+            _label(LangKeys.adminPosition.tr()),
+            AppTextField(controller: _posCtrl, hint: LangKeys.adminPosition.tr()),
             const SizedBox(height: 10),
-            _label('admin_phone'.tr()),
+            _label(LangKeys.adminPhone.tr()),
             AppTextField(controller: _phoneCtrl, hint: '+966...', keyboardType: TextInputType.phone),
             const SizedBox(height: 12),
-            _toggle('admin_has_housing'.tr(), _hasHousing, (v) => setState(() => _hasHousing = v)),
-            _toggle('admin_has_travel'.tr(), _hasTravel, (v) => setState(() => _hasTravel = v)),
-            _toggle('admin_active_employee'.tr(), _isActive, (v) => setState(() => _isActive = v)),
+            _toggle(LangKeys.adminHasHousing.tr(), _hasHousing, (v) => setState(() => _hasHousing = v)),
+            _toggle(LangKeys.adminHasTravel.tr(), _hasTravel, (v) => setState(() => _hasTravel = v)),
+            _toggle(LangKeys.adminActiveEmployee.tr(), _isActive, (v) => setState(() => _isActive = v)),
             const SizedBox(height: 16),
             AppPrimaryButton(
               onPressed: _saving ? null : _save,
-              label: 'admin_save'.tr(),
+              label: LangKeys.adminSave.tr(),
               icon: Icons.check,
               isLoading: _saving,
             ),

@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/attendance_utils.dart';
 import '../../../../core/widgets/app_status_chip.dart';
@@ -38,7 +39,7 @@ class AttendanceDetailBody extends StatelessWidget {
               _buildStats(context, state),
               const SizedBox(height: 24),
               Text(
-                'attendance_history'.tr(),
+                LangKeys.attendanceHistory.tr(),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -48,7 +49,7 @@ class AttendanceDetailBody extends StatelessWidget {
               const SizedBox(height: 12),
               ...state.records.map((rec) {
                 final status = parseStatus(rec.status);
-                final display = getStatusDisplay(status, isArabic: isArabic);
+                final display = getStatusDisplay(status);
                 final hours = calcWorkingHours(rec.checkInTime, rec.checkOutTime);
 
                 return Padding(
@@ -114,7 +115,7 @@ class AttendanceDetailBody extends StatelessWidget {
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            AppStatusChip(status: status, isArabic: isArabic, size: StatusChipSize.sm),
+                            AppStatusChip(status: status, size: StatusChipSize.sm),
                             if (rec.isEarlyLeave || rec.status == 'early_leave')
                               Padding(
                                 padding: const EdgeInsetsDirectional.only(start: 4),
@@ -132,7 +133,7 @@ class AttendanceDetailBody extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 32),
                     child: Text(
-                      'no_records'.tr(),
+                      LangKeys.noRecords.tr(),
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
                         fontSize: 13,
@@ -167,7 +168,7 @@ class AttendanceDetailBody extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         Text(
-          'attendance_details'.tr(),
+          LangKeys.attendanceDetails.tr(),
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
       ],
@@ -183,11 +184,11 @@ class AttendanceDetailBody extends StatelessWidget {
       crossAxisSpacing: 12,
       childAspectRatio: 1.6,
       children: [
-        DetailStatCard(label: 'attendance_rate'.tr(), value: '${state.attendanceRate}%', color: AppColors.success),
-        DetailStatCard(label: 'present_days'.tr(), value: '${state.presentCount}', color: AppColors.primary),
-        DetailStatCard(label: 'late_days'.tr(), value: '${state.lateCount}', color: AppColors.warning),
-        DetailStatCard(label: 'absent_days'.tr(), value: '${state.absentCount}', color: AppColors.danger),
-        DetailStatCard(label: 'early_leave_days'.tr(), value: '${state.earlyLeaveCount}', color: AppColors.orange),
+        DetailStatCard(label: LangKeys.attendanceRate.tr(), value: '${state.attendanceRate}%', color: AppColors.success),
+        DetailStatCard(label: LangKeys.presentDays.tr(), value: '${state.presentCount}', color: AppColors.primary),
+        DetailStatCard(label: LangKeys.lateDays.tr(), value: '${state.lateCount}', color: AppColors.warning),
+        DetailStatCard(label: LangKeys.absentDays.tr(), value: '${state.absentCount}', color: AppColors.danger),
+        DetailStatCard(label: LangKeys.earlyLeaveDays.tr(), value: '${state.earlyLeaveCount}', color: AppColors.orange),
       ],
     );
   }

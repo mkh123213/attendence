@@ -10,4 +10,11 @@ class SettingsRepo {
 
   bool getIsArabic() => _dataSource.getIsArabic();
   Future<void> setIsArabic(bool value) => _dataSource.setIsArabic(value);
+
+  bool getLateAlerts() => _dataSource.getLateAlerts();
+  Future<void> setLateAlerts(bool value) => _dataSource.setLateAlerts(value);
+
+  bool getMissingCheckoutAlerts() => _dataSource.getMissingCheckoutAlerts();
+  Future<void> setMissingCheckoutAlerts(bool value) =>
+      _dataSource.setMissingCheckoutAlerts(value);
 }

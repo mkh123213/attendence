@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/utils/attendance_utils.dart';
+import '../../data/models/attendance_record_model.dart';
+import '../../data/models/employee_model.dart';
 import '../../data/repos/attendance_repo.dart';
 import 'attendance_state.dart';
 
@@ -9,16 +11,21 @@ class AttendanceCubit extends Cubit<AttendanceState> {
   AttendanceCubit(this._repo) : super(const AttendanceState());
 
   Future<void> load() async {
-    final today = getTodayDate();
-    final results = await Future.wait([
-      _repo.getEmployees(),
-      _repo.getRecordsByDate(today),
-    ]);
-    emit(state.copyWith(
-      employees: results[0] as dynamic,
-      records: results[1] as dynamic,
-      isLoading: false,
-    ));
+    try {
+      final today = getTodayDate();
+      final results = await Future.wait([
+        _repo.getEmployees(),
+        _repo.getRecordsByDate(today),
+      ]);
+      emit(state.copyWith(
+        employees: results[0] as List<EmployeeModel>,
+        records: results[1] as List<AttendanceRecordModel>,
+        isLoading: false,
+        clearError: true,
+      ));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: 'error_load_failed'));
+    }
   }
 
   void setSearch(String value) => emit(state.copyWith(search: value));

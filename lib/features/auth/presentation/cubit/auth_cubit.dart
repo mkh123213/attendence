@@ -54,6 +54,17 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  Future<void> sendPasswordReset(String email) async {
+    try {
+      await _repo.sendPasswordResetEmail(email);
+      emit(state.copyWith(passwordResetSent: true));
+    } on FirebaseAuthException catch (e) {
+      emit(state.copyWith(error: _mapError(e.code)));
+    } catch (_) {
+      emit(state.copyWith(error: 'error_unknown'));
+    }
+  }
+
   Future<void> signOut() async {
     await _repo.signOut();
     emit(const AuthState());

@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/di/service_locator.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/utils/attendance_utils.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
@@ -107,7 +108,7 @@ class _AddPermissionSheetState extends State<AddPermissionSheet> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'add_new_permission'.tr(),
+          LangKeys.addNewPermission.tr(),
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         GestureDetector(
@@ -129,7 +130,7 @@ class _AddPermissionSheetState extends State<AddPermissionSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('employee'.tr(), style: _labelStyle()),
+        Text(LangKeys.employee.tr(), style: _labelStyle()),
         const SizedBox(height: 4),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -141,7 +142,7 @@ class _AddPermissionSheetState extends State<AddPermissionSheet> {
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _employeeId,
-              hint: Text('select_employee'.tr(), style: const TextStyle(fontSize: 14)),
+              hint: Text(LangKeys.selectEmployee.tr(), style: const TextStyle(fontSize: 14)),
               isExpanded: true,
               items: widget.employees
                   .map((e) => DropdownMenuItem(value: e.id, child: Text(e.fullName, style: const TextStyle(fontSize: 14))))
@@ -158,7 +159,7 @@ class _AddPermissionSheetState extends State<AddPermissionSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('permission_type'.tr(), style: _labelStyle()),
+        Text(LangKeys.permissionType.tr(), style: _labelStyle()),
         const SizedBox(height: 8),
         GridView.count(
           crossAxisCount: 2,
@@ -210,7 +211,7 @@ class _AddPermissionSheetState extends State<AddPermissionSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('date'.tr(), style: _labelStyle()),
+        Text(LangKeys.date.tr(), style: _labelStyle()),
         const SizedBox(height: 4),
         AppTextField(
           hint: _date,
@@ -238,11 +239,11 @@ class _AddPermissionSheetState extends State<AddPermissionSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('reason'.tr(), style: _labelStyle()),
+        Text(LangKeys.reason.tr(), style: _labelStyle()),
         const SizedBox(height: 4),
         AppTextField(
           controller: _reasonCtrl,
-          hint: 'reason_placeholder'.tr(),
+          hint: LangKeys.reasonPlaceholder.tr(),
           maxLines: 2,
         ),
       ],
@@ -265,7 +266,7 @@ class _AddPermissionSheetState extends State<AddPermissionSheet> {
                 approvedBy: displayName,
               );
             },
-      label: 'save_permission'.tr(),
+      label: LangKeys.savePermission.tr(),
       icon: Icons.check,
       isLoading: widget.isSaving,
     );

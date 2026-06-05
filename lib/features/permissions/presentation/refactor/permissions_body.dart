@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../cubit/permissions_cubit.dart';
@@ -26,7 +27,7 @@ class PermissionsBody extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'permissions_and_requests'.tr(),
+                        LangKeys.permissionsAndRequests.tr(),
                         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       _buildAddButton(context),
@@ -34,7 +35,7 @@ class PermissionsBody extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   AppTextField(
-                    hint: 'search'.tr(),
+                    hint: LangKeys.search.tr(),
                     prefixIcon: Icons.search,
                     onChanged: (v) => context.read<PermissionsCubit>().setSearch(v),
                   ),
@@ -45,7 +46,7 @@ class PermissionsBody extends StatelessWidget {
                         : state.filtered.isEmpty
                             ? Center(
                                 child: Text(
-                                  'no_permissions'.tr(),
+                                  LangKeys.noPermissions.tr(),
                                   style: TextStyle(
                                     color: Theme.of(context)
                                         .colorScheme
@@ -109,7 +110,7 @@ class PermissionsBody extends StatelessWidget {
             const Icon(Icons.add, size: 16, color: Colors.white),
             const SizedBox(width: 4),
             Text(
-              'add'.tr(),
+              LangKeys.add.tr(),
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,

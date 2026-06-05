@@ -9,13 +9,17 @@ class DashboardCubit extends Cubit<DashboardState> {
   DashboardCubit(this._repo) : super(const DashboardState());
 
   Future<void> load() async {
-    final today = getTodayDate();
-    final records = await _repo.getRecordsByDate(today);
-    emit(state.copyWith(records: records, isLoading: false));
+    try {
+      final today = getTodayDate();
+      final records = await _repo.getRecordsByDate(today);
+      emit(state.copyWith(records: records, isLoading: false, clearError: true));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, error: 'error_load_failed'));
+    }
   }
 
   Future<void> refresh() async {
-    emit(state.copyWith(isLoading: true));
+    emit(state.copyWith(isLoading: true, clearError: true));
     await load();
   }
 }

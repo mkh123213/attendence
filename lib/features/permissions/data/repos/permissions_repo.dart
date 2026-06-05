@@ -25,4 +25,8 @@ class PermissionsRepo {
 
   Future<List<PermissionRequestModel>> getAllPermissions() =>
       _dataSource.getAllPermissions();
+
+  Future<List<PermissionRequestModel>> getPermissionsByDateRange(
+          String startDate, String endDate) =>
+      _dataSource.getPermissionsByDateRange(startDate, endDate);
 }

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../utils/attendance_utils.dart';
 
@@ -5,17 +6,15 @@ class AppStatusChip extends StatelessWidget {
   const AppStatusChip({
     super.key,
     required this.status,
-    this.isArabic = false,
     this.size = StatusChipSize.md,
   });
 
   final AttendanceStatus status;
-  final bool isArabic;
   final StatusChipSize size;
 
   @override
   Widget build(BuildContext context) {
-    final display = getStatusDisplay(status, isArabic: isArabic);
+    final display = getStatusDisplay(status);
     final padding = switch (size) {
       StatusChipSize.sm => const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       StatusChipSize.md => const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -45,7 +44,7 @@ class AppStatusChip extends StatelessWidget {
           ),
           const SizedBox(width: 6),
           Text(
-            display.label,
+            display.labelKey.tr(),
             style: TextStyle(
               color: display.color,
               fontSize: fontSize,

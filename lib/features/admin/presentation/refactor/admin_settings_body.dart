@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/di/service_locator.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
@@ -23,7 +24,7 @@ class AdminSettingsBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('settings'.tr(),
+              Text(LangKeys.settings.tr(),
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 16),
               GlassCard(
@@ -47,7 +48,7 @@ class AdminSettingsBody extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: AppColors.primary.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(8)),
-                          child: Text('admin_system_manager'.tr(),
+                          child: Text(LangKeys.adminSystemManager.tr(),
                               style: const TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.w500)),
                         ),
                       ],
@@ -62,7 +63,7 @@ class AdminSettingsBody extends StatelessWidget {
                   children: [
                     _tile(
                       icon: state.isDark ? Icons.dark_mode : Icons.light_mode,
-                      label: 'appearance'.tr(),
+                      label: LangKeys.appearance.tr(),
                       trailing: Text(state.isDark ? 'Dark' : 'Light',
                           style: TextStyle(fontSize: 12,
                             color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5))),
@@ -71,7 +72,7 @@ class AdminSettingsBody extends StatelessWidget {
                     Divider(height: 1, color: Theme.of(context).dividerColor.withValues(alpha: 0.3)),
                     _tile(
                       icon: Icons.language,
-                      label: 'admin_language'.tr(),
+                      label: LangKeys.adminLanguage.tr(),
                       trailing: Text(state.isArabic ? 'عربي' : 'English',
                           style: TextStyle(fontSize: 12,
                             color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5))),
@@ -86,6 +87,25 @@ class AdminSettingsBody extends StatelessWidget {
               const SizedBox(height: 24),
               GestureDetector(
                 onTap: () async {
+                  final confirmed = await showDialog<bool>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: Text(LangKeys.logoutConfirmTitle.tr()),
+                      content: Text(LangKeys.logoutConfirmMsg.tr()),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx, false),
+                          child: Text(LangKeys.cancel.tr()),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx, true),
+                          child: Text(LangKeys.confirm.tr(),
+                              style: const TextStyle(color: AppColors.danger)),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (confirmed != true) return;
                   await getIt<AuthCubit>().signOut();
                   if (context.mounted) context.go('/login');
                 },
@@ -100,7 +120,7 @@ class AdminSettingsBody extends StatelessWidget {
                     children: [
                       const Icon(Icons.logout, size: 18, color: Colors.white),
                       const SizedBox(width: 8),
-                      Text('sign_out'.tr(),
+                      Text(LangKeys.signOut.tr(),
                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 14)),
                     ],
                   ),

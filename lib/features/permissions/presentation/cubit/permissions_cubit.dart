@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../attendance/data/models/employee_model.dart';
 import '../../../attendance/data/repos/attendance_repo.dart';
 import '../../data/models/permission_request_model.dart';
 import '../../data/repos/permissions_repo.dart';
@@ -12,16 +13,20 @@ class PermissionsCubit extends Cubit<PermissionsState> {
       : super(const PermissionsState());
 
   Future<void> load({bool openForm = false}) async {
-    final results = await Future.wait([
-      _permRepo.getPermissions(),
-      _attendanceRepo.getEmployees(),
-    ]);
-    emit(state.copyWith(
-      permissions: results[0] as dynamic,
-      employees: results[1] as dynamic,
-      isLoading: false,
-      showForm: openForm,
-    ));
+    try {
+      final results = await Future.wait([
+        _permRepo.getPermissions(),
+        _attendanceRepo.getEmployees(),
+      ]);
+      emit(state.copyWith(
+        permissions: results[0] as List<PermissionRequestModel>,
+        employees: results[1] as List<EmployeeModel>,
+        isLoading: false,
+        showForm: openForm,
+      ));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false));
+    }
   }
 
   void setSearch(String value) => emit(state.copyWith(search: value));

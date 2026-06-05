@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/di/service_locator.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../settings/presentation/cubit/settings_cubit.dart';
 import '../cubit/admin_notifications_cubit.dart';
@@ -59,10 +60,10 @@ class _AdminShellState extends State<AdminShell> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('app_name'.tr(),
+              Text(LangKeys.appName.tr(),
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onSurface)),
-              Text('admin_panel'.tr(),
+              Text(LangKeys.adminPanel.tr(),
                   style: const TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.w500)),
             ],
           ),
@@ -93,11 +94,11 @@ class _AdminShellState extends State<AdminShell> {
   Widget _buildBottomNav(BuildContext context, bool isDark) {
     final location = GoRouterState.of(context).matchedLocation;
     final tabs = [
-      ('/admin', Icons.dashboard, 'admin_home'),
-      ('/admin/employees', Icons.people, 'admin_employees'),
-      ('/admin/permissions', Icons.description, 'permits'),
-      ('/admin/reports', Icons.bar_chart, 'admin_reports_tab'),
-      ('/admin/settings', Icons.settings, 'settings'),
+      ('/admin', Icons.dashboard, LangKeys.adminHome),
+      ('/admin/employees', Icons.people, LangKeys.adminEmployees),
+      ('/admin/permissions', Icons.description, LangKeys.permits),
+      ('/admin/reports', Icons.bar_chart, LangKeys.adminReportsTab),
+      ('/admin/settings', Icons.settings, LangKeys.settings),
     ];
 
     return Container(

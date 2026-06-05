@@ -117,4 +117,15 @@ class AttendanceFirestoreDataSource {
         .map((d) => AttendanceRecordModel.fromJson({...d.data(), 'id': d.id}))
         .toList();
   }
+
+  Future<List<AttendanceRecordModel>> getRecordsByDateRange(
+      String startDate, String endDate) async {
+    final snap = await _recordsCol
+        .where('date', isGreaterThanOrEqualTo: startDate)
+        .where('date', isLessThanOrEqualTo: endDate)
+        .get();
+    return snap.docs
+        .map((d) => AttendanceRecordModel.fromJson({...d.data(), 'id': d.id}))
+        .toList();
+  }
 }

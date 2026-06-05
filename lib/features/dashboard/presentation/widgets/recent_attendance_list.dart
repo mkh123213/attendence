@@ -1,11 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/utils/attendance_utils.dart';
 import '../../../../core/widgets/app_status_chip.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../attendance/data/models/attendance_record_model.dart';
-import '../../../settings/presentation/cubit/settings_cubit.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class RecentAttendanceList extends StatelessWidget {
@@ -20,8 +19,6 @@ class RecentAttendanceList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isArabic = context.watch<SettingsCubit>().state.isArabic;
-
     if (isLoading) {
       return Column(
         children: List.generate(
@@ -45,7 +42,7 @@ class RecentAttendanceList extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         child: Center(
           child: Text(
-            'no_records_today'.tr(),
+            LangKeys.noRecordsToday.tr(),
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
               fontSize: 13,
@@ -115,7 +112,6 @@ class RecentAttendanceList extends StatelessWidget {
                       ),
                       AppStatusChip(
                         status: parseStatus(r.status),
-                        isArabic: isArabic,
                         size: StatusChipSize.sm,
                       ),
                     ],

@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../cubit/admin_reports_cubit.dart';
@@ -20,7 +21,7 @@ class AdminReportsBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('admin_reports'.tr(),
+              Text(LangKeys.adminReports.tr(),
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 16),
               _buildLast7Days(context, state),
@@ -42,7 +43,7 @@ class AdminReportsBody extends StatelessWidget {
           Row(children: [
             const Icon(Icons.bar_chart, size: 16, color: AppColors.primary),
             const SizedBox(width: 8),
-            Text('admin_last_7_days'.tr(), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+            Text(LangKeys.adminLast7Days.tr(), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
           ]),
           const SizedBox(height: 16),
           SizedBox(
@@ -80,11 +81,11 @@ class AdminReportsBody extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _legend(AppColors.success, 'present'.tr()),
+              _legend(AppColors.success, LangKeys.present.tr()),
               const SizedBox(width: 16),
-              _legend(AppColors.warning, 'late'.tr()),
+              _legend(AppColors.warning, LangKeys.late.tr()),
               const SizedBox(width: 16),
-              _legend(AppColors.danger, 'absent'.tr()),
+              _legend(AppColors.danger, LangKeys.absent.tr()),
             ],
           ),
         ],
@@ -100,7 +101,7 @@ class AdminReportsBody extends StatelessWidget {
           Row(children: [
             const Icon(Icons.trending_up, size: 16, color: AppColors.primary),
             const SizedBox(width: 8),
-            Text('admin_dept_rates'.tr(), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+            Text(LangKeys.adminDeptRates.tr(), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
           ]),
           const SizedBox(height: 12),
           ...state.deptStats.map((d) => Padding(

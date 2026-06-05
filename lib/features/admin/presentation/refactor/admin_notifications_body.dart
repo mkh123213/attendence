@@ -3,6 +3,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/attendance_utils.dart';
 import '../../../../core/widgets/glass_card.dart';
@@ -21,13 +22,13 @@ class AdminNotificationsBody extends StatelessWidget {
       builder: (context, state) {
         return Scaffold(
           appBar: AppBar(
-            title: Text('admin_notifications'.tr()),
+            title: Text(LangKeys.adminNotifications.tr()),
             actions: [
               if (state.unreadCount > 0)
                 TextButton(
                   onPressed: () =>
                       context.read<AdminNotificationsCubit>().markAllAsRead(),
-                  child: Text('mark_all_read'.tr(),
+                  child: Text(LangKeys.markAllRead.tr(),
                       style: const TextStyle(fontSize: 12)),
                 ),
             ],
@@ -47,7 +48,7 @@ class AdminNotificationsBody extends StatelessWidget {
                                   .withValues(alpha: 0.3)),
                           const SizedBox(height: 12),
                           Text(
-                            'no_admin_notifications'.tr(),
+                            LangKeys.noAdminNotifications.tr(),
                             style: TextStyle(
                               color: Theme.of(context)
                                   .colorScheme

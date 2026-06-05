@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/utils/attendance_utils.dart';
 import '../../../../core/widgets/app_status_chip.dart';
 import '../../../../core/widgets/glass_card.dart';
@@ -12,12 +14,10 @@ class EmployeeCard extends StatelessWidget {
     super.key,
     required this.employee,
     this.record,
-    this.isArabic = false,
   });
 
   final EmployeeModel employee;
   final AttendanceRecordModel? record;
-  final bool isArabic;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class EmployeeCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              AppStatusChip(status: status, isArabic: isArabic, size: StatusChipSize.sm),
+              AppStatusChip(status: status, size: StatusChipSize.sm),
               if (record?.isEarlyLeave == true || record?.status == 'early_leave')
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
@@ -44,7 +44,7 @@ class EmployeeCard extends StatelessWidget {
                       Icon(Icons.warning_amber, size: 12, color: AppColors.orange),
                       const SizedBox(width: 2),
                       Text(
-                        isArabic ? 'مغادرة مبكرة' : 'Early',
+                        LangKeys.earlyLeave.tr(),
                         style: TextStyle(fontSize: 10, color: AppColors.orange, fontWeight: FontWeight.w600),
                       ),
                     ],

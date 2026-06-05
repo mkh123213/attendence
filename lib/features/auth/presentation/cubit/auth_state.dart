@@ -5,12 +5,14 @@ class AuthState {
   final String role;
   final bool isLoading;
   final String? error;
+  final bool passwordResetSent;
 
   const AuthState({
     this.user,
     this.role = 'guard',
     this.isLoading = false,
     this.error,
+    this.passwordResetSent = false,
   });
 
   bool get isLoggedIn => user != null;
@@ -24,6 +26,7 @@ class AuthState {
     String? role,
     bool? isLoading,
     String? error,
+    bool? passwordResetSent,
     bool clearUser = false,
     bool clearError = false,
   }) =>
@@ -32,5 +35,6 @@ class AuthState {
         role: clearUser ? 'guard' : (role ?? this.role),
         isLoading: isLoading ?? this.isLoading,
         error: clearError ? null : (error ?? this.error),
+        passwordResetSent: passwordResetSent ?? this.passwordResetSent,
       );
 }

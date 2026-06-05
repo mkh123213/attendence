@@ -9,6 +9,8 @@ class SettingsCubit extends Cubit<SettingsState> {
       : super(SettingsState(
           isDark: _repo.getIsDark(),
           isArabic: _repo.getIsArabic(),
+          lateAlerts: _repo.getLateAlerts(),
+          missingCheckoutAlerts: _repo.getMissingCheckoutAlerts(),
         ));
 
   Future<void> toggleDark() async {
@@ -21,5 +23,17 @@ class SettingsCubit extends Cubit<SettingsState> {
     final value = !state.isArabic;
     await _repo.setIsArabic(value);
     emit(state.copyWith(isArabic: value));
+  }
+
+  Future<void> toggleLateAlerts() async {
+    final value = !state.lateAlerts;
+    await _repo.setLateAlerts(value);
+    emit(state.copyWith(lateAlerts: value));
+  }
+
+  Future<void> toggleMissingCheckoutAlerts() async {
+    final value = !state.missingCheckoutAlerts;
+    await _repo.setMissingCheckoutAlerts(value);
+    emit(state.copyWith(missingCheckoutAlerts: value));
   }
 }

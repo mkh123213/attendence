@@ -17,10 +17,11 @@ class CheckInCubit extends Cubit<CheckInState> {
       : super(const CheckInState());
 
   Future<void> init(String mode) async {
-    final employees = await _repo.getEmployees();
-    final today = getTodayDate();
-    final records = await _repo.getRecordsByDate(today);
-    final permissions = await _permissionsRepo.getPermissionsByDate(today);
+    try {
+      final employees = await _repo.getEmployees();
+      final today = getTodayDate();
+      final records = await _repo.getRecordsByDate(today);
+      final permissions = await _permissionsRepo.getPermissionsByDate(today);
 
     final recordsMap = <String, AttendanceRecordModel>{};
     for (final r in records) {
@@ -41,6 +42,9 @@ class CheckInCubit extends Cubit<CheckInState> {
       todayVacationIds: vacationIds,
       time: getCurrentTime(),
     ));
+    } catch (e) {
+      emit(state.copyWith(errorMessage: 'error_load_failed'));
+    }
   }
 
   Future<void> _refreshTodayRecords() async {
@@ -86,27 +90,31 @@ class CheckInCubit extends Cubit<CheckInState> {
     }
 
     emit(state.copyWith(isLoading: true, clearError: true));
-    final today = getTodayDate();
-    final existing = await _repo.findRecord(selected.id, today);
+    try {
+      final today = getTodayDate();
+      final existing = await _repo.findRecord(selected.id, today);
 
-    if (state.mode == 'checkout') {
-      await _handleCheckout(selected, today, existing, guardName);
-    } else {
-      await _handleOtherModes(selected, today, existing, guardName);
+      if (state.mode == 'checkout') {
+        await _handleCheckout(selected, today, existing, guardName);
+      } else {
+        await _handleOtherModes(selected, today, existing, guardName);
+      }
+
+      emit(state.copyWith(isLoading: false, isSuccess: true));
+      await Future.delayed(const Duration(seconds: 2));
+
+      await _refreshTodayRecords();
+
+      emit(state.copyWith(
+        isSuccess: false,
+        clearSelected: true,
+        search: '',
+        notes: '',
+        time: getCurrentTime(),
+      ));
+    } catch (e) {
+      emit(state.copyWith(isLoading: false, errorMessage: 'error_save_failed'));
     }
-
-    emit(state.copyWith(isLoading: false, isSuccess: true));
-    await Future.delayed(const Duration(seconds: 2));
-
-    await _refreshTodayRecords();
-
-    emit(state.copyWith(
-      isSuccess: false,
-      clearSelected: true,
-      search: '',
-      notes: '',
-      time: getCurrentTime(),
-    ));
   }
 
   Future<void> _handleCheckout(
@@ -200,7 +208,7 @@ class CheckInCubit extends Cubit<CheckInState> {
           type: 'early_leave_threshold',
           employeeId: employee.id,
           employeeName: employee.fullName,
-          message: '${employee.fullName} — $count',
+          message: 'early_leave_threshold_msg',
           date: getTodayDate(),
           earlyLeaveCount: count,
         ),

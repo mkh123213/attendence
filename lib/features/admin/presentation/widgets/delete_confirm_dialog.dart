@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../attendance/data/models/employee_model.dart';
 import '../cubit/employee_management_cubit.dart';
@@ -37,11 +38,11 @@ class _DeleteConfirmDialog extends StatelessWidget {
               child: const Icon(Icons.warning_amber, size: 28, color: Colors.white),
             ),
             const SizedBox(height: 16),
-            Text('admin_confirm_delete'.tr(),
+            Text(LangKeys.adminConfirmDelete.tr(),
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Text(
-              '${'admin_delete_msg'.tr()} "${employee.fullName}"?',
+              '${LangKeys.adminDeleteMsg.tr()} "${employee.fullName}"?',
               style: TextStyle(fontSize: 13,
                   color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
               textAlign: TextAlign.center,
@@ -56,7 +57,7 @@ class _DeleteConfirmDialog extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
-                    child: Text('admin_cancel'.tr()),
+                    child: Text(LangKeys.adminCancel.tr()),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -71,7 +72,7 @@ class _DeleteConfirmDialog extends StatelessWidget {
                         Navigator.pop(context);
                       },
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      child: Text('admin_delete'.tr(),
+                      child: Text(LangKeys.adminDelete.tr(),
                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
                     ),
                   ),

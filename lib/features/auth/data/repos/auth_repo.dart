@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import '../data_source/auth_local_data_source.dart';
+import '../data_source/auth_firebase_data_source.dart';
 
 class AuthRepo {
   final AuthFirebaseDataSource _dataSource;
@@ -17,6 +17,9 @@ class AuthRepo {
       _dataSource.registerWithEmail(email, password);
 
   Future<void> signOut() => _dataSource.signOut();
+
+  Future<void> sendPasswordResetEmail(String email) =>
+      _dataSource.sendPasswordResetEmail(email);
 
   Future<String> getUserRole(String uid) => _dataSource.getUserRole(uid);
 

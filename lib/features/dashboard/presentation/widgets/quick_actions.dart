@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/glass_card.dart';
 
@@ -10,9 +11,9 @@ class QuickActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final actions = [
-      _Action(Icons.login, 'check_in'.tr(), AppColors.gradientSuccess, '/checkin?mode=checkin'),
-      _Action(Icons.logout, 'check_out'.tr(), AppColors.gradientPrimary, '/checkin?mode=checkout'),
-      _Action(Icons.person_off, 'mark_absent'.tr(), AppColors.gradientDanger, '/checkin?mode=absent'),
+      _Action(Icons.login, LangKeys.checkIn.tr(), AppColors.gradientSuccess, '/checkin?mode=checkin'),
+      _Action(Icons.logout, LangKeys.checkOut.tr(), AppColors.gradientPrimary, '/checkin?mode=checkout'),
+      _Action(Icons.person_off, LangKeys.markAbsent.tr(), AppColors.gradientDanger, '/checkin?mode=absent'),
     ];
 
     return Row(

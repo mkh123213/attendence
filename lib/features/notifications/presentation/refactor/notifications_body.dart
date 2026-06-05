@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_empty_state.dart';
 import '../../../../core/widgets/glass_card.dart';
@@ -22,7 +23,7 @@ class NotificationsBody extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'notifications'.tr(),
+                    LangKeys.notifications.tr(),
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   if (state.notifications.isNotEmpty) ...[
@@ -55,8 +56,8 @@ class NotificationsBody extends StatelessWidget {
                     : state.notifications.isEmpty
                         ? AppEmptyState(
                             icon: Icons.check_circle,
-                            title: 'no_alerts'.tr(),
-                            subtitle: 'everything_good'.tr(),
+                            title: LangKeys.noAlerts.tr(),
+                            subtitle: LangKeys.everythingGood.tr(),
                             iconColor: AppColors.success,
                           )
                         : ListView.separated(

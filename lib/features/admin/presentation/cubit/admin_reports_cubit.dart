@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import '../../../attendance/data/models/attendance_record_model.dart';
+import '../../../attendance/data/models/employee_model.dart';
 import '../../../attendance/data/repos/attendance_repo.dart';
 
 class DayStats {
@@ -21,11 +23,13 @@ class AdminReportsState {
   final List<DayStats> last7Days;
   final List<DeptStat> deptStats;
   final bool isLoading;
+  final String? error;
 
   const AdminReportsState({
     this.last7Days = const [],
     this.deptStats = const [],
     this.isLoading = true,
+    this.error,
   });
 }
 
@@ -35,7 +39,18 @@ class AdminReportsCubit extends Cubit<AdminReportsState> {
   AdminReportsCubit(this._repo) : super(const AdminReportsState());
 
   Future<void> load() async {
-    final records = await _repo.getRecentRecords(200);
+    try {
+    final results = await Future.wait([
+      _repo.getRecentRecords(200),
+      _repo.getEmployees(),
+    ]);
+    final records = results[0] as List<AttendanceRecordModel>;
+    final employees = results[1] as List<EmployeeModel>;
+
+    final employeeDeptMap = <String, String>{};
+    for (final emp in employees) {
+      employeeDeptMap[emp.id] = emp.department;
+    }
 
     final last7 = List.generate(7, (i) {
       final d = DateTime.now().subtract(Duration(days: 6 - i));
@@ -56,10 +71,9 @@ class AdminReportsCubit extends Cubit<AdminReportsState> {
 
     final deptMap = <String, (int present, int total)>{};
     for (final r in records) {
-      final dept = r.employeeName ?? 'Unknown';
+      final dept = employeeDeptMap[r.employeeId] ?? 'Unknown';
       final current = deptMap[dept] ?? (0, 0);
-      final isPresent =
-          r.status == 'present' || r.status == 'late';
+      final isPresent = r.status == 'present' || r.status == 'late';
       deptMap[dept] = (
         current.$1 + (isPresent ? 1 : 0),
         current.$2 + 1,
@@ -78,5 +92,8 @@ class AdminReportsCubit extends Cubit<AdminReportsState> {
       deptStats: deptStats.take(10).toList(),
       isLoading: false,
     ));
+    } catch (e) {
+      emit(const AdminReportsState(isLoading: false, error: 'error_load_failed'));
+    }
   }
 }

@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
@@ -38,10 +40,10 @@ class CheckInForm extends StatelessWidget {
       };
 
   String get _buttonLabel => switch (mode) {
-        'checkin' => 'check_in'.tr(),
-        'checkout' => 'check_out'.tr(),
-        'absent' => 'mark_absent'.tr(),
-        _ => 'permission'.tr(),
+        'checkin' => LangKeys.checkIn.tr(),
+        'checkout' => LangKeys.checkOut.tr(),
+        'absent' => LangKeys.markAbsent.tr(),
+        _ => LangKeys.permission.tr(),
       };
 
   IconData get _buttonIcon => switch (mode) {
@@ -63,11 +65,16 @@ class CheckInForm extends StatelessWidget {
           _buildNotesField(),
           const SizedBox(height: 16),
           AppPrimaryButton(
-            onPressed: isLoading || isSuccess ? null : onSubmit,
+            onPressed: isLoading || isSuccess
+                ? null
+                : () {
+                    HapticFeedback.lightImpact();
+                    onSubmit();
+                  },
             label: isLoading
-                ? 'saving'.tr()
+                ? LangKeys.saving.tr()
                 : isSuccess
-                    ? 'saved'.tr()
+                    ? LangKeys.saved.tr()
                     : _buttonLabel,
             icon: isSuccess ? Icons.check_circle : _buttonIcon,
             isLoading: isLoading,
@@ -120,14 +127,14 @@ class CheckInForm extends StatelessWidget {
                 children: [
                   if (employee.hasHousing)
                     Text(
-                      'housing'.tr(),
+                      LangKeys.housing.tr(),
                       style: TextStyle(fontSize: 12, color: AppColors.success),
                     ),
                   if (employee.hasHousing && employee.hasTravelPermission)
                     const SizedBox(width: 8),
                   if (employee.hasTravelPermission)
                     Text(
-                      'travel_perm'.tr(),
+                      LangKeys.travelPerm.tr(),
                       style: TextStyle(fontSize: 12, color: AppColors.success),
                     ),
                 ],
@@ -144,7 +151,7 @@ class CheckInForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'time'.tr(),
+          LangKeys.time.tr(),
           style: TextStyle(
             fontSize: 12,
             color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
@@ -179,7 +186,7 @@ class CheckInForm extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'notes_optional'.tr(),
+          LangKeys.notesOptional.tr(),
           style: TextStyle(
             fontSize: 12,
             color: AppColors.primary.withValues(alpha: 0.5),
@@ -187,7 +194,7 @@ class CheckInForm extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         AppTextField(
-          hint: 'add_note'.tr(),
+          hint: LangKeys.addNote.tr(),
           maxLines: 2,
           onChanged: onNotesChanged,
         ),

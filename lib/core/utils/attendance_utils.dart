@@ -114,40 +114,19 @@ AttendanceStatus parseStatus(String? status) {
   }
 }
 
-({String label, Color color}) getStatusDisplay(
-  AttendanceStatus status, {
-  bool isArabic = false,
-}) {
+({String labelKey, Color color}) getStatusDisplay(AttendanceStatus status) {
   switch (status) {
     case AttendanceStatus.present:
-      return (
-        label: isArabic ? 'حاضر' : 'Present',
-        color: const Color(0xFF22C55E),
-      );
+      return (labelKey: 'present', color: const Color(0xFF22C55E));
     case AttendanceStatus.late:
-      return (
-        label: isArabic ? 'متأخر' : 'Late',
-        color: const Color(0xFFF59E0B),
-      );
+      return (labelKey: 'late', color: const Color(0xFFF59E0B));
     case AttendanceStatus.absent:
-      return (
-        label: isArabic ? 'غائب' : 'Absent',
-        color: const Color(0xFFEF4444),
-      );
+      return (labelKey: 'absent', color: const Color(0xFFEF4444));
     case AttendanceStatus.earlyLeave:
-      return (
-        label: isArabic ? 'مغادرة مبكرة' : 'Early Leave',
-        color: const Color(0xFFF97316),
-      );
+      return (labelKey: 'early_leave', color: const Color(0xFFF97316));
     case AttendanceStatus.travelPermission:
-      return (
-        label: isArabic ? 'إذن سفر' : 'Travel Permission',
-        color: const Color(0xFFA855F7),
-      );
+      return (labelKey: 'travel_permission', color: const Color(0xFFA855F7));
     case AttendanceStatus.pending:
-      return (
-        label: isArabic ? 'لم يُسجَّل' : 'Not Recorded',
-        color: const Color(0xFF6B7280),
-      );
+      return (labelKey: 'not_recorded', color: const Color(0xFF6B7280));
   }
 }

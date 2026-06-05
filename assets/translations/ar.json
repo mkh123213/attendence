@@ -161,5 +161,18 @@
   "late_times": "مرات التأخر",
   "permissions_days": "الأذونات",
   "total_late_hours": "ساعات التأخر",
-  "vacation_limit_error": "هذا الموظف لديه بالفعل يومَي إجازة هذا الشهر"
+  "vacation_limit_error": "هذا الموظف لديه بالفعل يومَي إجازة هذا الشهر",
+
+  "error_load_failed": "فشل تحميل البيانات. حاول مرة أخرى",
+  "error_save_failed": "فشل الحفظ. حاول مرة أخرى",
+
+  "forgot_password": "نسيت كلمة المرور؟",
+  "enter_email_for_reset": "أدخل بريدك الإلكتروني أولاً ثم اضغط نسيت كلمة المرور",
+  "password_reset_sent": "تم إرسال رابط إعادة تعيين كلمة المرور! تحقق من بريدك",
+  "logout_confirm_title": "تسجيل الخروج",
+  "logout_confirm_msg": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+  "confirm": "تأكيد",
+  "cancel": "إلغاء",
+  "scan_qr": "مسح QR",
+  "early_leave_threshold_msg": "عدد المغادرات المبكرة تجاوز الحد المسموح هذا الشهر"
 }

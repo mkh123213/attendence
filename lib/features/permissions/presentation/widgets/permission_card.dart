@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../data/models/permission_request_model.dart';
@@ -78,7 +79,7 @@ class PermissionCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${'by'.tr()} ${permission.approvedBy ?? ''}',
+                '${LangKeys.by.tr()} ${permission.approvedBy ?? ''}',
                 style: TextStyle(
                   fontSize: 12,
                   color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
@@ -103,7 +104,7 @@ class PermissionCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'approved'.tr(),
+                      LangKeys.approved.tr(),
                       style: const TextStyle(fontSize: 11, color: AppColors.success),
                     ),
                   ],

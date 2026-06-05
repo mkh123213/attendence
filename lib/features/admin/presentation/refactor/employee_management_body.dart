@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/glass_card.dart';
@@ -27,9 +28,9 @@ class EmployeeManagementBody extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('admin_employee_mgmt'.tr(),
+                      Text(LangKeys.adminEmployeeMgmt.tr(),
                           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                      Text('${state.employees.length} ${'employees'.tr()}',
+                      Text('${state.employees.length} ${LangKeys.employees.tr()}',
                           style: TextStyle(fontSize: 12,
                             color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5))),
                     ],
@@ -39,7 +40,7 @@ class EmployeeManagementBody extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               AppTextField(
-                hint: 'admin_search_employee'.tr(),
+                hint: LangKeys.adminSearchEmployee.tr(),
                 prefixIcon: Icons.search,
                 onChanged: (v) => context.read<EmployeeManagementCubit>().setSearch(v),
               ),
@@ -48,7 +49,7 @@ class EmployeeManagementBody extends StatelessWidget {
                 child: state.isLoading
                     ? _shimmer(context)
                     : filtered.isEmpty
-                        ? Center(child: Text('no_results'.tr(),
+                        ? Center(child: Text(LangKeys.noResults.tr(),
                             style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5))))
                         : ListView.separated(
                             itemCount: filtered.length,
@@ -126,7 +127,7 @@ class EmployeeManagementBody extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.add, size: 16, color: Colors.white),
           const SizedBox(width: 4),
-          Text('add'.tr(), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white)),
+          Text(LangKeys.add.tr(), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white)),
         ]),
       ),
     );

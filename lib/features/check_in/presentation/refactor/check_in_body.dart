@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
 import '../../../../core/di/service_locator.dart';
@@ -17,13 +18,20 @@ class CheckInBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<CheckInCubit, CheckInState>(
       builder: (context, state) {
-        return SingleChildScrollView(
+        return PopScope(
+          canPop: state.selected == null,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) {
+              context.read<CheckInCubit>().clearSelection();
+            }
+          },
+          child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'attendance_entry'.tr(),
+                LangKeys.attendanceEntry.tr(),
                 style:
                     const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
@@ -55,7 +63,7 @@ class CheckInBody extends StatelessWidget {
                             size: 16, color: AppColors.primary),
                         const SizedBox(width: 4),
                         Text(
-                          'back_to_list'.tr(),
+                          LangKeys.backToList.tr(),
                           style: TextStyle(
                             color: AppColors.primary,
                             fontSize: 14,
@@ -85,6 +93,7 @@ class CheckInBody extends StatelessWidget {
               ],
             ],
           ),
+        ),
         );
       },
     );

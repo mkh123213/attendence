@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/attendance_utils.dart';
 import '../../../../core/widgets/glass_card.dart';
@@ -22,7 +23,7 @@ class AdminDashboardBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('admin_dashboard'.tr(),
+              Text(LangKeys.adminDashboard.tr(),
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
               Text(
@@ -51,12 +52,12 @@ class AdminDashboardBody extends StatelessWidget {
 
   Widget _buildStats(BuildContext context, AdminDashboardState state) {
     final cards = [
-      ('admin_total_employees'.tr(), '${state.totalEmployees}', Icons.people, AppColors.gradientPrimary),
-      ('admin_present_today'.tr(), '${state.present}', Icons.check_circle, AppColors.gradientSuccess),
-      ('absent'.tr(), '${state.absent}', Icons.cancel, AppColors.gradientDanger),
-      ('late'.tr(), '${state.late}', Icons.access_time, AppColors.gradientWarning),
-      ('admin_today_records'.tr(), '${state.totalRecords}', Icons.trending_up, AppColors.gradientPrimary),
-      ('admin_unregistered'.tr(), '${state.unregistered}', Icons.warning_amber, AppColors.gradientWarning),
+      (LangKeys.adminTotalEmployees.tr(), '${state.totalEmployees}', Icons.people, AppColors.gradientPrimary),
+      (LangKeys.adminPresentToday.tr(), '${state.present}', Icons.check_circle, AppColors.gradientSuccess),
+      (LangKeys.absent.tr(), '${state.absent}', Icons.cancel, AppColors.gradientDanger),
+      (LangKeys.late.tr(), '${state.late}', Icons.access_time, AppColors.gradientWarning),
+      (LangKeys.adminTodayRecords.tr(), '${state.totalRecords}', Icons.trending_up, AppColors.gradientPrimary),
+      (LangKeys.adminUnregistered.tr(), '${state.unregistered}', Icons.warning_amber, AppColors.gradientWarning),
     ];
 
     return GridView.count(
@@ -102,7 +103,7 @@ class AdminDashboardBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('admin_attendance_rate_today'.tr(),
+          Text(LangKeys.adminAttendanceRateToday.tr(),
               style: TextStyle(fontSize: 13,
                 color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5))),
           const SizedBox(height: 8),
@@ -148,10 +149,10 @@ class AdminDashboardBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('admin_attendance_detail'.tr(),
+                Text(LangKeys.adminAttendanceDetail.tr(),
                     style: const TextStyle(
                         fontSize: 14, fontWeight: FontWeight.w600)),
-                Text('view_daily_monthly'.tr(),
+                Text(LangKeys.viewDailyMonthly.tr(),
                     style: TextStyle(
                         fontSize: 12,
                         color: Theme.of(context)

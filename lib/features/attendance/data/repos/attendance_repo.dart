@@ -1,4 +1,4 @@
-import '../data_source/attendance_local_data_source.dart';
+import '../data_source/attendance_firestore_data_source.dart';
 import '../models/attendance_record_model.dart';
 import '../models/employee_model.dart';
 
@@ -47,4 +47,8 @@ class AttendanceRepo {
 
   Future<List<AttendanceRecordModel>> getRecentRecords(int limit) =>
       _dataSource.getRecentRecords(limit);
+
+  Future<List<AttendanceRecordModel>> getRecordsByDateRange(
+          String startDate, String endDate) =>
+      _dataSource.getRecordsByDateRange(startDate, endDate);
 }

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/glass_card.dart';
@@ -34,7 +35,7 @@ class EmployeeSearch extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'search_employee'.tr(),
+                LangKeys.searchEmployee.tr(),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -47,7 +48,7 @@ class EmployeeSearch extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               AppTextField(
-                hint: 'employee_name_or_id'.tr(),
+                hint: LangKeys.employeeNameOrId.tr(),
                 prefixIcon: Icons.search,
                 onChanged: onSearchChanged,
               ),
@@ -58,7 +59,7 @@ class EmployeeSearch extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Text(
-            '${employees.length} ${'employees'.tr()}',
+            '${employees.length} ${LangKeys.employees.tr()}',
             style: TextStyle(
               fontSize: 12,
               color: Theme.of(context)
@@ -197,17 +198,17 @@ class EmployeeSearch extends StatelessWidget {
   (String, Color) _statusInfo(String reason, AttendanceRecordModel? record) {
     switch (reason) {
       case 'already_checked_in':
-        return (record?.checkInTime ?? 'check_in'.tr(), AppColors.success);
+        return (record?.checkInTime ?? LangKeys.checkIn.tr(), AppColors.success);
       case 'already_checked_out':
-        return (record?.checkOutTime ?? 'check_out'.tr(), AppColors.primary);
+        return (record?.checkOutTime ?? LangKeys.checkOut.tr(), AppColors.primary);
       case 'marked_absent':
-        return ('absent'.tr(), AppColors.danger);
+        return (LangKeys.absent.tr(), AppColors.danger);
       case 'on_leave':
-        return ('on_leave_status'.tr(), AppColors.purple);
+        return (LangKeys.onLeaveStatus.tr(), AppColors.purple);
       case 'has_permission':
-        return ('permission'.tr(), AppColors.warning);
+        return (LangKeys.permission.tr(), AppColors.warning);
       default:
-        return ('already_recorded_status'.tr(), const Color(0xFF6B7280));
+        return (LangKeys.alreadyRecordedStatus.tr(), const Color(0xFF6B7280));
     }
   }
 }

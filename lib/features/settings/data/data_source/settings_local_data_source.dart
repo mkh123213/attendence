@@ -10,4 +10,11 @@ class SettingsLocalDataSource {
 
   bool getIsArabic() => _prefs.getBool('is_arabic') ?? false;
   Future<void> setIsArabic(bool value) => _prefs.setBool('is_arabic', value);
+
+  bool getLateAlerts() => _prefs.getBool('late_alerts') ?? true;
+  Future<void> setLateAlerts(bool value) => _prefs.setBool('late_alerts', value);
+
+  bool getMissingCheckoutAlerts() => _prefs.getBool('missing_checkout_alerts') ?? true;
+  Future<void> setMissingCheckoutAlerts(bool value) =>
+      _prefs.setBool('missing_checkout_alerts', value);
 }

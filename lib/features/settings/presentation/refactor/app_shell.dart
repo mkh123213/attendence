@@ -3,25 +3,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/di/service_locator.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../notifications/presentation/cubit/notifications_cubit.dart';
+import '../../../notifications/presentation/cubit/notifications_state.dart';
 import '../cubit/settings_cubit.dart';
 
-class AppShell extends StatelessWidget {
+class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.child});
 
   final Widget child;
 
   @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  late final NotificationsCubit _notifCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _notifCubit = getIt<NotificationsCubit>()..load();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final authState = getIt<AuthCubit>().state;
-    final guardName = authState.displayName.isNotEmpty ? authState.displayName : 'guard'.tr();
+    final guardName = authState.displayName.isNotEmpty ? authState.displayName : LangKeys.guard.tr();
     final isDark = context.watch<SettingsCubit>().state.isDark;
 
-    return Scaffold(
-      appBar: _buildAppBar(context, guardName, isDark),
-      body: child,
-      bottomNavigationBar: _buildBottomNav(context, isDark),
+    return BlocProvider.value(
+      value: _notifCubit,
+      child: Scaffold(
+        appBar: _buildAppBar(context, guardName, isDark),
+        body: widget.child,
+        bottomNavigationBar: _buildBottomNav(context, isDark),
+      ),
     );
   }
 
@@ -51,7 +70,7 @@ class AppShell extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'app_name'.tr(),
+                LangKeys.appName.tr(),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
@@ -70,29 +89,24 @@ class AppShell extends StatelessWidget {
         ],
       ),
       actions: [
-        IconButton(
-          icon: Stack(
-            children: [
-              Icon(
-                Icons.notifications_outlined,
-                size: 20,
-                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
-              ),
-              Positioned(
-                top: 0,
-                right: 0,
-                child: Container(
-                  width: 8,
-                  height: 8,
-                  decoration: const BoxDecoration(
-                    color: AppColors.danger,
-                    shape: BoxShape.circle,
-                  ),
+        BlocBuilder<NotificationsCubit, NotificationsState>(
+          builder: (context, state) {
+            final hasNotifs = state.notifications.isNotEmpty;
+            return IconButton(
+              icon: Badge(
+                isLabelVisible: hasNotifs,
+                label: Text('${state.notifications.length}',
+                    style: const TextStyle(fontSize: 10)),
+                backgroundColor: AppColors.danger,
+                child: Icon(
+                  Icons.notifications_outlined,
+                  size: 20,
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
-            ],
-          ),
-          onPressed: () => context.push('/notifications'),
+              onPressed: () => context.push('/notifications'),
+            );
+          },
         ),
       ],
     );

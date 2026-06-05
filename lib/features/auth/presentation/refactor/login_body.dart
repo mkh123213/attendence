@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/auth_state.dart';
@@ -17,6 +18,16 @@ class LoginBody extends StatelessWidget {
       listener: (context, state) {
         if (state.isLoggedIn) {
           context.go(state.isAdmin ? '/admin' : '/');
+        }
+        if (state.passwordResetSent) {
+          Fluttertoast.showToast(
+            msg: LangKeys.passwordResetSent.tr(),
+            toastLength: Toast.LENGTH_LONG,
+            gravity: ToastGravity.TOP,
+            backgroundColor: AppColors.success,
+            textColor: Colors.white,
+            fontSize: 14,
+          );
         }
         if (state.error != null) {
           Fluttertoast.showToast(
@@ -64,7 +75,7 @@ class LoginBody extends StatelessWidget {
                   _buildCard(),
                   const SizedBox(height: 24),
                   Text(
-                    'contact_admin'.tr(),
+                    LangKeys.contactAdmin.tr(),
                     style: TextStyle(
                       color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 12,
@@ -102,7 +113,7 @@ class LoginBody extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          'app_name'.tr(),
+          LangKeys.appName.tr(),
           style: const TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -111,7 +122,7 @@ class LoginBody extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'attendance_system'.tr(),
+          LangKeys.attendanceSystem.tr(),
           style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
         ),
       ],
@@ -130,7 +141,7 @@ class LoginBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'sign_in'.tr(),
+            LangKeys.signIn.tr(),
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -139,7 +150,7 @@ class LoginBody extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'enter_guard_credentials'.tr(),
+            LangKeys.enterGuardCredentials.tr(),
             style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 14),
           ),
           const SizedBox(height: 24),

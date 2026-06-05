@@ -111,22 +111,31 @@ class AdminAttendanceCubit extends Cubit<AdminAttendanceState> {
       search: state.search,
     ));
 
-    final dateStr = DateFormat('yyyy-MM-dd').format(d);
-    final results = await Future.wait([
-      _repo.getEmployees(),
-      _repo.getRecordsByDate(dateStr),
-      _permissionsRepo.getPermissionsByDate(dateStr),
-    ]);
+    try {
+      final dateStr = DateFormat('yyyy-MM-dd').format(d);
+      final results = await Future.wait([
+        _repo.getEmployees(),
+        _repo.getRecordsByDate(dateStr),
+        _permissionsRepo.getPermissionsByDate(dateStr),
+      ]);
 
-    emit(AdminAttendanceState(
-      selectedDate: d,
-      isMonthlyView: false,
-      employees: results[0] as List<EmployeeModel>,
-      records: results[1] as List<AttendanceRecordModel>,
-      permissions: results[2] as List<PermissionRequestModel>,
-      isLoading: false,
-      search: state.search,
-    ));
+      emit(AdminAttendanceState(
+        selectedDate: d,
+        isMonthlyView: false,
+        employees: results[0] as List<EmployeeModel>,
+        records: results[1] as List<AttendanceRecordModel>,
+        permissions: results[2] as List<PermissionRequestModel>,
+        isLoading: false,
+        search: state.search,
+      ));
+    } catch (e) {
+      emit(AdminAttendanceState(
+        selectedDate: d,
+        isMonthlyView: false,
+        isLoading: false,
+        search: state.search,
+      ));
+    }
   }
 
   Future<void> loadMonth([DateTime? date]) async {
@@ -138,71 +147,81 @@ class AdminAttendanceCubit extends Cubit<AdminAttendanceState> {
       search: state.search,
     ));
 
-    final employees = await _repo.getEmployees();
+    try {
+      final startDate =
+          '${d.year}-${d.month.toString().padLeft(2, '0')}-01';
+      final daysInMonth = DateTime(d.year, d.month + 1, 0).day;
+      final endDate =
+          '${d.year}-${d.month.toString().padLeft(2, '0')}-${daysInMonth.toString().padLeft(2, '0')}';
 
-    final daysInMonth = DateTime(d.year, d.month + 1, 0).day;
-    final allRecords = <AttendanceRecordModel>[];
-    final allPermissions = <PermissionRequestModel>[];
+      final results = await Future.wait([
+        _repo.getEmployees(),
+        _repo.getRecordsByDateRange(startDate, endDate),
+        _permissionsRepo.getPermissionsByDateRange(startDate, endDate),
+      ]);
 
-    for (int day = 1; day <= daysInMonth; day++) {
-      final dateStr =
-          '${d.year}-${d.month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')}';
-      final dayRecords = await _repo.getRecordsByDate(dateStr);
-      final dayPerms = await _permissionsRepo.getPermissionsByDate(dateStr);
-      allRecords.addAll(dayRecords);
-      allPermissions.addAll(dayPerms);
+      final employees = results[0] as List<EmployeeModel>;
+      final allRecords = results[1] as List<AttendanceRecordModel>;
+      final allPermissions = results[2] as List<PermissionRequestModel>;
+
+      final summaries = employees.map((emp) {
+        final empRecords =
+            allRecords.where((r) => r.employeeId == emp.id).toList();
+        final empPerms =
+            allPermissions.where((p) => p.employeeId == emp.id).toList();
+
+        int lateTimes = 0;
+        int earlyLeaveTimes = 0;
+        int totalLateMinutes = 0;
+        int absentDays = 0;
+        int presentDays = 0;
+
+        for (final r in empRecords) {
+          if (r.status == 'absent') {
+            absentDays++;
+          } else if (r.status == 'present' || r.status == 'late') {
+            presentDays++;
+          }
+          if (r.status == 'late' && r.checkInTime != null) {
+            lateTimes++;
+            final lateMins =
+                timeToMinutes(r.checkInTime) - timeToMinutes(kWorkStart);
+            if (lateMins > 0) totalLateMinutes += lateMins;
+          }
+          if (r.isEarlyLeave || r.status == 'early_leave') {
+            earlyLeaveTimes++;
+          }
+        }
+
+        return EmployeeMonthlySummary(
+          employee: emp,
+          presentDays: presentDays,
+          lateTimes: lateTimes,
+          earlyLeaveTimes: earlyLeaveTimes,
+          totalLateMinutes: totalLateMinutes,
+          absentDays: absentDays,
+          permissionDays: empPerms.length,
+        );
+      }).toList();
+
+      emit(AdminAttendanceState(
+        selectedDate: d,
+        isMonthlyView: true,
+        employees: employees,
+        records: allRecords,
+        permissions: allPermissions,
+        monthlySummaries: summaries,
+        isLoading: false,
+        search: state.search,
+      ));
+    } catch (e) {
+      emit(AdminAttendanceState(
+        selectedDate: d,
+        isMonthlyView: true,
+        isLoading: false,
+        search: state.search,
+      ));
     }
-
-    final summaries = employees.map((emp) {
-      final empRecords =
-          allRecords.where((r) => r.employeeId == emp.id).toList();
-      final empPerms =
-          allPermissions.where((p) => p.employeeId == emp.id).toList();
-
-      int lateTimes = 0;
-      int earlyLeaveTimes = 0;
-      int totalLateMinutes = 0;
-      int absentDays = 0;
-      int presentDays = 0;
-
-      for (final r in empRecords) {
-        if (r.status == 'absent') {
-          absentDays++;
-        } else if (r.status == 'present' || r.status == 'late') {
-          presentDays++;
-        }
-        if (r.status == 'late' && r.checkInTime != null) {
-          lateTimes++;
-          final lateMins =
-              timeToMinutes(r.checkInTime) - timeToMinutes(kWorkStart);
-          if (lateMins > 0) totalLateMinutes += lateMins;
-        }
-        if (r.isEarlyLeave || r.status == 'early_leave') {
-          earlyLeaveTimes++;
-        }
-      }
-
-      return EmployeeMonthlySummary(
-        employee: emp,
-        presentDays: presentDays,
-        lateTimes: lateTimes,
-        earlyLeaveTimes: earlyLeaveTimes,
-        totalLateMinutes: totalLateMinutes,
-        absentDays: absentDays,
-        permissionDays: empPerms.length,
-      );
-    }).toList();
-
-    emit(AdminAttendanceState(
-      selectedDate: d,
-      isMonthlyView: true,
-      employees: employees,
-      records: allRecords,
-      permissions: allPermissions,
-      monthlySummaries: summaries,
-      isLoading: false,
-      search: state.search,
-    ));
   }
 
   void setSearch(String value) {

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class GuardProfileCard extends StatelessWidget {
@@ -49,7 +50,7 @@ class GuardProfileCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'security_guard_gate'.tr(),
+                  LangKeys.securityGuardGate.tr(),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.7),
                     fontSize: 13,

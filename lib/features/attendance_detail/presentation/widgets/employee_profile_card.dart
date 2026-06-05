@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import '../../../../core/localization/lang_keys.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../attendance/data/models/employee_model.dart';
 
@@ -62,9 +63,9 @@ class EmployeeProfileCard extends StatelessWidget {
                 Row(
                   children: [
                     if (employee.hasHousing)
-                      _tag(Icons.home, 'housing'.tr(), AppColors.success),
+                      _tag(Icons.home, LangKeys.housing.tr(), AppColors.success),
                     if (employee.hasTravelPermission)
-                      _tag(Icons.flight, 'travel_perm'.tr(), AppColors.success),
+                      _tag(Icons.flight, LangKeys.travelPerm.tr(), AppColors.success),
                   ],
                 ),
               ],
